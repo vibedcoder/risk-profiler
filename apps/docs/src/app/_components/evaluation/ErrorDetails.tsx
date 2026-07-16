@@ -15,7 +15,7 @@ export function ErrorDetails({ error }: { readonly error: ApiError }) {
 
   return (
     <div className="min-w-0 space-y-3 text-sm text-destructive" role="alert">
-      <p className="break-words font-medium">{error.message}</p>
+      <p className="wrap-break-word font-medium">{error.message}</p>
       {hasFlattenedDetails ? (
         <div className="min-w-0 rounded-md border border-destructive/25 bg-destructive/10 p-3">
           {flattened.formErrors.length > 0 && (
@@ -29,12 +29,12 @@ export function ErrorDetails({ error }: { readonly error: ApiError }) {
             <dl className="space-y-2">
               {flattened.fieldErrors.map(([field, messages]) => (
                 <div key={field}>
-                  <dt className="break-words font-semibold">{field}</dt>
+                  <dt className="wrap-break-word font-semibold">{field}</dt>
                   <dd className="mt-1">
                     <ul className="list-disc space-y-1 pl-5">
                       {messages.map((message, index) => (
                         <li key={`${field}-${message}-${index}`}>
-                          <span className="break-words">{message}</span>
+                          <span className="wrap-break-word">{message}</span>
                         </li>
                       ))}
                     </ul>
@@ -69,10 +69,13 @@ function parseFlattenedValidationDetails(details: unknown): {
       : [],
     fieldErrors: isRecord(candidate.fieldErrors)
       ? Object.entries(candidate.fieldErrors)
-          .map(([field, messages]) => [
-            field,
-            Array.isArray(messages) ? messages.filter(isString) : [],
-          ] as const)
+          .map(
+            ([field, messages]) =>
+              [
+                field,
+                Array.isArray(messages) ? messages.filter(isString) : [],
+              ] as const,
+          )
           .filter(([, messages]) => messages.length > 0)
       : [],
   };

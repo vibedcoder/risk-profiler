@@ -22,10 +22,10 @@ export function DefinitionPanel({
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Model
           </p>
-          <p className="mt-2 break-words text-sm font-semibold text-foreground">
+          <p className="mt-2 wrap-break-word text-sm font-semibold text-foreground">
             {definition.name}
           </p>
-          <p className="mt-1 break-words text-xs text-muted-foreground">
+          <p className="mt-1 wrap-break-word text-xs text-muted-foreground">
             {definition.id} - v{definition.version}
           </p>
         </div>
@@ -38,7 +38,7 @@ export function DefinitionPanel({
             {[...definition.profiles]
               .sort((left, right) => left.order - right.order)
               .map((profile) => (
-                <li className="break-words" key={profile.id}>
+                <li className="wrap-break-word" key={profile.id}>
                   {profile.label}
                 </li>
               ))}
@@ -57,7 +57,7 @@ export function DefinitionPanel({
                   (candidate) => candidate.id === band.profileId,
                 );
                 return (
-                  <li className="break-words" key={band.profileId}>
+                  <li className="wrap-break-word" key={band.profileId}>
                     {profile?.label ?? band.profileId}:{" "}
                     {band.minScore.toFixed(2)}+
                   </li>
@@ -78,25 +78,25 @@ export function DefinitionPanel({
                   className="min-w-0 rounded-md border border-border bg-muted p-3"
                   key={profile.id}
                 >
-                  <p className="break-words text-sm font-medium text-foreground">
+                  <p className="wrap-break-word text-sm font-medium text-foreground">
                     {profile.label}
                   </p>
                   <dl className="mt-2 space-y-1">
-                    {Object.entries(definition.allocations[profile.id] ?? {}).map(
-                      ([assetClass, value]) => (
-                        <div
-                          className="flex min-w-0 justify-between gap-3 text-xs text-muted-foreground"
-                          key={assetClass}
-                        >
-                          <dt className="min-w-0 break-words">
-                            {formatAssetClass(assetClass)}
-                          </dt>
-                          <dd className="font-medium text-foreground">
-                            {value}%
-                          </dd>
-                        </div>
-                      ),
-                    )}
+                    {Object.entries(
+                      definition.allocations[profile.id] ?? {},
+                    ).map(([assetClass, value]) => (
+                      <div
+                        className="flex min-w-0 justify-between gap-3 text-xs text-muted-foreground"
+                        key={assetClass}
+                      >
+                        <dt className="min-w-0 wrap-break-word">
+                          {formatAssetClass(assetClass)}
+                        </dt>
+                        <dd className="font-medium text-foreground">
+                          {value}%
+                        </dd>
+                      </div>
+                    ))}
                   </dl>
                 </div>
               ))}
