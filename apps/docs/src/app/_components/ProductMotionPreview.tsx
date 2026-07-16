@@ -49,7 +49,7 @@ export function ProductMotionPreview() {
         </span>
       </div>
 
-      <div className="relative h-[420px] overflow-hidden p-3">
+      <div className="relative h-105 overflow-hidden p-3">
         <FeatureIntro
           className={`${styles.stage} ${styles.csvIntro}`}
           description="Upload a CSV, evaluate every applicant, and inspect detailed scoring."

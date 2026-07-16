@@ -35,7 +35,7 @@ export function ResultPanel({
             <p className="mt-1 text-xs text-muted-foreground">
               Override:{" "}
               {result.overrideApplied
-                ? result.overrideId ?? "applied"
+                ? (result.overrideId ?? "applied")
                 : "not applied"}
             </p>
           </div>
@@ -67,7 +67,7 @@ export function ResultPanel({
                     className="flex min-w-0 items-center justify-between gap-3 rounded-md border border-border bg-muted px-3 py-2"
                     key={questionId}
                   >
-                    <dt className="min-w-0 break-words text-xs font-medium text-muted-foreground">
+                    <dt className="min-w-0 wrap-break-word text-xs font-medium text-muted-foreground">
                       {questionId}
                     </dt>
                     <dd className="text-sm font-semibold text-foreground">

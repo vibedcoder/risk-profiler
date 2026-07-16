@@ -37,7 +37,7 @@ export function BatchResultPanel({
                 key={item.index}
               >
                 <div className="flex min-w-0 items-center justify-between gap-3">
-                  <p className="min-w-0 break-words text-sm font-medium text-foreground">
+                  <p className="min-w-0 wrap-break-word text-sm font-medium text-foreground">
                     {item.applicantId ?? `Item ${item.index + 1}`}
                   </p>
                   <span
