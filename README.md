@@ -1,7 +1,7 @@
 # helm
 
 Rules-based investment profiling and portfolio allocation for Node.js services,
-REST APIs, and command-line workflows.
+REST APIs, command-line workflows, and AI agents over MCP.
 
 Helm evaluates applicant answers against a versioned risk model and returns
 a normalized score, risk profile, portfolio allocation, and definition metadata
@@ -24,11 +24,13 @@ Learn more in the [documentation](https://helmdoc.vercel.app/docs), or
 | `@zagvar/helm-core`  | Main engine, default definition, compiler, CSV parser, batch evaluation. |
 | `@zagvar/helm-hono`  | REST API adapter for Hono services.                                      |
 | `@zagvar/helm-cli`   | Command-line evaluation, validation, and compilation.                    |
+| `@zagvar/helm-mcp`   | MCP server so AI assistants and agents can profile clients.              |
 | `@zagvar/helm-types` | Shared Zod schemas and TypeScript types.                                 |
 
 Use `core` when embedding profiling directly in a service, `hono` when another
 system should call the engine over HTTP, `cli` for local or operational
-workflows, and `types` when you only need validation contracts.
+workflows, `mcp` when an AI assistant should run the interview, and `types`
+when you only need validation contracts.
 
 ## Installation
 
@@ -38,6 +40,7 @@ Install only the package or packages your integration needs:
 pnpm add @zagvar/helm-core
 pnpm add @zagvar/helm-hono hono
 pnpm add -D @zagvar/helm-cli
+pnpm add @zagvar/helm-mcp
 pnpm add @zagvar/helm-types
 ```
 
@@ -129,6 +132,29 @@ pnpm exec zagvar-helm validate --jdm graph.jdm.json --definition definition.json
 
 See the [CLI guide](https://helmdoc.vercel.app/docs/guides/cli) and
 [CLI reference](https://helmdoc.vercel.app/docs/reference/cli-reference).
+
+### MCP Server
+
+Run Helm as an MCP server so an AI assistant can interview a client and get a
+deterministic profile back. For Claude Desktop, add this to
+`claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "helm": {
+      "command": "npx",
+      "args": ["-y", "@zagvar/helm-mcp"]
+    }
+  }
+}
+```
+
+The server exposes `get_questionnaire`, `evaluate_risk_profile`, and
+`describe_risk_model` tools plus a `risk_profile_interview` prompt.
+
+See the [MCP server guide](https://helmdoc.vercel.app/docs/guides/mcp-server)
+and the [package README](./packages/mcp/README.md).
 
 ### Custom Definitions
 

@@ -4,6 +4,7 @@
     "core-engine",
     "rest-api",
     "cli",
+    "mcp-server",
     "csv-batch-evaluation",
     "custom-definitions"
   ]
