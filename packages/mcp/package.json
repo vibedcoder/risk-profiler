@@ -1,6 +1,7 @@
 {
   "name": "@zagvar/helm-mcp",
   "version": "0.0.0",
+  "mcpName": "io.github.zagvar/helm",
   "description": "MCP server for investment profiling and portfolio allocation",
   "license": "MIT",
   "repository": {
@@ -49,7 +50,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b --emitDeclarationOnly",
     "lint": "eslint .",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "sync:server-json": "node scripts/sync-server-json.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",

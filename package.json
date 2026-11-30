@@ -28,7 +28,7 @@
     "lint": "pnpm -r lint",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && pnpm --filter @zagvar/helm-mcp sync:server-json",
     "release": "pnpm build && changeset publish"
   },
   "keywords": [
