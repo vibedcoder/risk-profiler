@@ -1,6 +1,6 @@
 {
   "name": "@zagvar/helm-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Core engine for investment profiling and portfolio allocation",
   "license": "MIT",
   "repository": {
@@ -59,7 +59,7 @@
   },
   "dependencies": {
     "@gorules/zen-engine": "^2.1.12",
-    "@zagvar/helm-types": "^0.1.0",
+    "@zagvar/helm-types": "^0.1.1",
     "csv-parse": "^7.0.3",
     "zod": "^4.6.7"
   },

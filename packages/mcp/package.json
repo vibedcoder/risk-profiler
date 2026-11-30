@@ -1,6 +1,6 @@
 {
   "name": "@zagvar/helm-mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "mcpName": "io.github.zagvar/helm",
   "description": "MCP server for investment profiling and portfolio allocation",
   "license": "MIT",
@@ -55,8 +55,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",
-    "@zagvar/helm-core": "^0.1.0",
-    "@zagvar/helm-types": "^0.1.0",
+    "@zagvar/helm-core": "^0.1.1",
+    "@zagvar/helm-types": "^0.1.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
