@@ -28,8 +28,8 @@
     "lint": "pnpm -r lint",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
-    "version-packages": "changeset version && pnpm --filter @zagvar/helm-mcp sync:server-json",
-    "release": "pnpm build && changeset publish"
+    "version-packages": "changeset version && pnpm --filter @zagvar/helm-mcp sync:server-json && pnpm install --lockfile-only",
+    "release": "pnpm -r --filter './packages/*' build && changeset publish"
   },
   "keywords": [
     "investment",

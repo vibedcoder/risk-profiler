@@ -1,0 +1,179 @@
+name: Release
+
+# Runs on every push to main and decides what to do:
+# - changesets present      -> open or update the "Version Packages" PR
+# - unpublished versions    -> publish them to npm, GitHub Packages and the MCP Registry
+# - neither                 -> nothing
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+# Each job grants only the permissions it needs.
+permissions: {}
+
+jobs:
+  select-mode:
+    name: Select mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      # No dependency cache in release jobs, to rule out cache poisoning.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Select mode
+        id: mode
+        uses: changesets/action/select-mode@v2.1.2
+
+  version:
+    name: Open or update the Version Packages PR
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # A PR opened with the default GITHUB_TOKEN does not trigger other
+      # workflows, so the required "Verify" check would never run on it.
+      # A short-lived GitHub App token avoids that.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create or update the Version Packages PR
+        uses: changesets/action/version@v2.1.2
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: pnpm version-packages
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+
+  publish:
+    name: Publish to npm
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # create the git tags and GitHub releases
+      id-token: write # npm trusted publishing (OIDC), no npm token needed
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+      mcp-published: ${{ contains(steps.publish.outputs.published-packages, '"@zagvar/helm-mcp"') }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Publish packages
+        id: publish
+        uses: changesets/action/publish@v2.1.2
+        with:
+          script: pnpm release
+
+  github-packages:
+    name: Mirror to GitHub Packages
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/github-packages.yml
+
+  mcp-registry:
+    name: Publish to the MCP Registry
+    needs: publish
+    if: needs.publish.outputs.mcp-published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # the registry accepts GitHub OIDC for the io.github.zagvar namespace
+    env:
+      # Pinned on purpose; update deliberately, never to a "latest" URL.
+      MCP_PUBLISHER_VERSION: v1.8.21
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      # The registry checks the npm package, so wait until npm serves the new version.
+      - name: Wait for the npm release
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version packages/mcp/server.json)"
+          for attempt in $(seq 1 20); do
+            if npm view "@zagvar/helm-mcp@${version}" version >/dev/null 2>&1; then
+              echo "@zagvar/helm-mcp@${version} is live on npm."
+              exit 0
+            fi
+            echo "Waiting for @zagvar/helm-mcp@${version} (attempt ${attempt})..."
+            sleep 15
+          done
+          echo "@zagvar/helm-mcp@${version} did not appear on npm in time." >&2
+          exit 1
+
+      - name: Authenticate to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json
+        run: ./mcp-publisher publish packages/mcp/server.json

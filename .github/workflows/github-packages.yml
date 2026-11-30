@@ -2,6 +2,8 @@ name: Publish GitHub Packages
 
 on:
   workflow_dispatch:
+  # Called by release.yml after a successful npm publish.
+  workflow_call:
 
 permissions:
   contents: read
