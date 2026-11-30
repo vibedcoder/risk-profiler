@@ -57,7 +57,7 @@
   "devDependencies": {
     "@helm/eslint-config": "workspace:*",
     "@helm/tsconfig": "workspace:*",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.7",
     "typescript": "^6.0.3"
   },
   "dependencies": {

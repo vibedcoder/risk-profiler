@@ -67,7 +67,7 @@
     "@helm/eslint-config": "workspace:*",
     "@helm/tsconfig": "workspace:*",
     "@types/node": "^25.9.12",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.7",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
