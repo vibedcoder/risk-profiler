@@ -25,12 +25,12 @@ pnpm exec zagvar-helm --help
 Evaluate one applicant from a JSON file.
 
 ```bash
-zagvar-helm evaluate applicant.json --output json
+zagvar-helm evaluate --input applicant.json --output json
 ```
 
 | Argument or option | Required | Notes                                            |
 | ------------------ | -------- | ------------------------------------------------ |
-| `input`            | Yes      | Path to a JSON file containing evaluation input. |
+| `--input`          | Yes      | Path to a JSON file containing evaluation input. |
 | `--definition`     | No       | Path to a custom risk-profile definition.        |
 | `--jdm-path`       | No       | Path to a custom JDM graph file.                 |
 | `--output`         | No       | `table` or `json`. Defaults to `table`.          |
@@ -44,12 +44,12 @@ definition declares the contract and the JDM file supplies the executable graph.
 Evaluate multiple applicants from a JSON or CSV file.
 
 ```bash
-zagvar-helm evaluate-batch applicants.csv --input-format csv --output json
+zagvar-helm evaluate-batch --input applicants.csv --input-format csv --output json
 ```
 
 | Argument or option | Required | Notes                                                                            |
 | ------------------ | -------- | -------------------------------------------------------------------------------- |
-| `input`            | Yes      | Path to JSON or CSV batch input.                                                 |
+| `--input`          | Yes      | Path to JSON or CSV batch input.                                                 |
 | `--input-format`   | No       | `json` or `csv`. Defaults from file extension; `.csv` means CSV, otherwise JSON. |
 | `--definition`     | No       | Path to a custom risk-profile definition.                                        |
 | `--jdm-path`       | No       | Path to a custom JDM graph file.                                                 |
@@ -77,12 +77,12 @@ columns.
 Compile a risk-profile definition into a JDM graph.
 
 ```bash
-zagvar-helm compile definition.json --output risk-profiler.json
+zagvar-helm compile --definition definition.json --output risk-profiler.json
 ```
 
 | Argument or option | Required | Notes                                                             |
 | ------------------ | -------- | ----------------------------------------------------------------- |
-| `definition`       | Yes      | Path to the risk-profile definition.                              |
+| `--definition`     | Yes      | Path to the risk-profile definition.                              |
 | `--output`         | No       | Output path. If omitted, the graph is printed to standard output. |
 
 When an output file is written, the CLI prints the definition ID, version, and
@@ -93,12 +93,12 @@ graph checksum to standard error.
 Validate a JDM graph file.
 
 ```bash
-zagvar-helm validate risk-profiler.json --definition definition.json --input sample.json
+zagvar-helm validate --jdm risk-profiler.json --definition definition.json --input sample.json
 ```
 
 | Argument or option | Required | Notes                                                      |
 | ------------------ | -------- | ---------------------------------------------------------- |
-| `jdm`              | Yes      | Path to the JDM JSON file.                                 |
+| `--jdm`            | Yes      | Path to the JDM JSON file.                                 |
 | `--definition`     | No       | Definition that declares the custom JDM contract.          |
 | `--input`          | No       | Sample evaluation input used to verify the graph contract. |
 

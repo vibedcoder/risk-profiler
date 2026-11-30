@@ -25,7 +25,7 @@ npx @zagvar/helm-cli --help
 ## Evaluate One Applicant
 
 ```sh
-zagvar-helm evaluate input.json --output json
+zagvar-helm evaluate --input input.json --output json
 ```
 
 Example input:
@@ -50,13 +50,13 @@ Example input:
 JSON batch:
 
 ```sh
-zagvar-helm evaluate-batch applicants.json --output json
+zagvar-helm evaluate-batch --input applicants.json --output json
 ```
 
 CSV batch:
 
 ```sh
-zagvar-helm evaluate-batch applicants.csv --input-format csv --output csv
+zagvar-helm evaluate-batch --input applicants.csv --input-format csv --output csv
 ```
 
 Example CSV:
@@ -77,25 +77,25 @@ zagvar-helm profile
 Compile a definition to a ZenEngine/Gorules JDM graph:
 
 ```sh
-zagvar-helm compile definition.json --output graph.json
+zagvar-helm compile --definition definition.json --output graph.json
 ```
 
 Validate a JDM graph:
 
 ```sh
-zagvar-helm validate graph.json
+zagvar-helm validate --jdm graph.json
 ```
 
 Validate a graph against a custom definition contract:
 
 ```sh
-zagvar-helm validate graph.json --definition definition.json --input sample-input.json
+zagvar-helm validate --jdm graph.json --definition definition.json --input sample-input.json
 ```
 
 Evaluate with a custom definition:
 
 ```sh
-zagvar-helm evaluate input.json --definition definition.json --output json
+zagvar-helm evaluate --input input.json --definition definition.json --output json
 ```
 
 ## Related Packages

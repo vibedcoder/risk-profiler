@@ -27,7 +27,7 @@ the package `bin` entry. After installing globally, you can run commands
 directly:
 
 ```bash
-zagvar-helm evaluate applicant.json --output json
+zagvar-helm evaluate --input applicant.json --output json
 ```
 
 For project-local installation, add the CLI as a development dependency and run
@@ -45,7 +45,7 @@ it through your package manager:
 
 ```bash
 npm install --save-dev @zagvar/helm-cli
-npx zagvar-helm evaluate applicant.json --output json
+npx zagvar-helm evaluate --input applicant.json --output json
 ```
 
   </CodeBlockTab>
@@ -54,7 +54,7 @@ npx zagvar-helm evaluate applicant.json --output json
 
 ```bash
 pnpm add --save-dev @zagvar/helm-cli
-pnpm exec zagvar-helm evaluate applicant.json --output json
+pnpm exec zagvar-helm evaluate --input applicant.json --output json
 ```
 
   </CodeBlockTab>
@@ -63,7 +63,7 @@ pnpm exec zagvar-helm evaluate applicant.json --output json
 
 ```bash
 yarn add --dev @zagvar/helm-cli
-yarn zagvar-helm evaluate applicant.json --output json
+yarn zagvar-helm evaluate --input applicant.json --output json
 ```
 
   </CodeBlockTab>
@@ -72,7 +72,7 @@ yarn zagvar-helm evaluate applicant.json --output json
 
 ```bash
 bun add --dev @zagvar/helm-cli
-bunx zagvar-helm evaluate applicant.json --output json
+bunx zagvar-helm evaluate --input applicant.json --output json
 ```
 
   </CodeBlockTab>
@@ -91,26 +91,26 @@ Runs the active questionnaire interactively and prints a table result. Use
 `--output json` when another script should consume the result.
 
 ```bash
-zagvar-helm evaluate applicant.json --output json
+zagvar-helm evaluate --input applicant.json --output json
 ```
 
 Evaluates one JSON applicant input.
 
 ```bash
-zagvar-helm evaluate-batch applicants.csv --input-format csv --output json
+zagvar-helm evaluate-batch --input applicants.csv --input-format csv --output json
 ```
 
 Evaluates a JSON or CSV batch. The input format is inferred from the file
 extension unless `--input-format` is provided.
 
 ```bash
-zagvar-helm compile custom-definition.json --output risk-profiler.json
+zagvar-helm compile --definition custom-definition.json --output risk-profiler.json
 ```
 
 Compiles a custom definition into a JDM graph and prints the graph checksum.
 
 ```bash
-zagvar-helm validate risk-profiler.json --definition custom-definition.json --input sample.json
+zagvar-helm validate --jdm risk-profiler.json --definition custom-definition.json --input sample.json
 ```
 
 Validates a JDM graph and, when `--input` is provided, checks that the graph

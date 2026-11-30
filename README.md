@@ -121,10 +121,10 @@ JDM graph validation:
 ```bash
 pnpm add --save-dev @zagvar/helm-cli
 pnpm exec zagvar-helm --help
-pnpm exec zagvar-helm evaluate input.json --output json
-pnpm exec zagvar-helm evaluate-batch applicants.csv --input-format csv --output csv
-pnpm exec zagvar-helm compile definition.json --output graph.jdm.json
-pnpm exec zagvar-helm validate graph.jdm.json --definition definition.json
+pnpm exec zagvar-helm evaluate --input input.json --output json
+pnpm exec zagvar-helm evaluate-batch --input applicants.csv --input-format csv --output csv
+pnpm exec zagvar-helm compile --definition definition.json --output graph.jdm.json
+pnpm exec zagvar-helm validate --jdm graph.jdm.json --definition definition.json
 ```
 
 See the [CLI guide](https://helmdoc.vercel.app/docs/guides/cli) and
