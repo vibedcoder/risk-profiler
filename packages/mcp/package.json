@@ -1,0 +1,69 @@
+{
+  "name": "@zagvar/helm-mcp",
+  "version": "0.0.0",
+  "description": "MCP server for investment profiling and portfolio allocation",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zagvar/helm.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/zagvar/helm/tree/main/packages/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/zagvar/helm/issues"
+  },
+  "keywords": [
+    "investment",
+    "risk-profile",
+    "asset-allocation",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "zagvar-helm-mcp": "dist/bin.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "typecheck": "tsc -b --emitDeclarationOnly",
+    "lint": "eslint .",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@zagvar/helm-core": "^0.1.0",
+    "@zagvar/helm-types": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@helm/eslint-config": "workspace:*",
+    "@helm/tsconfig": "workspace:*",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^25.9.12",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

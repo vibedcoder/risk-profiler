@@ -4,6 +4,7 @@
     { "path": "./packages/types" },
     { "path": "./packages/core" },
     { "path": "./packages/cli" },
-    { "path": "./packages/hono" }
+    { "path": "./packages/hono" },
+    { "path": "./packages/mcp" }
   ]
 }
