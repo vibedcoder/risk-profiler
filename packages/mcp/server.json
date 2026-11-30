@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zagvar/helm",
+  "title": "Helm",
+  "description": "Rules-based investment risk profiling and portfolio allocation for AI agents.",
+  "repository": {
+    "url": "https://github.com/zagvar/helm",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@zagvar/helm-mcp",
+      "version": "0.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HELM_DEFINITION",
+          "description": "Absolute path to a custom risk-profile definition (JSON). Omit to use the default model.",
+          "format": "filepath",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
