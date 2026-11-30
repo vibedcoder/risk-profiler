@@ -58,7 +58,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@gorules/zen-engine": "^0.54.0",
+    "@gorules/zen-engine": "^2.1.12",
     "@zagvar/helm-types": "^0.1.0",
     "csv-parse": "^7.0.3",
     "zod": "^4.6.7"

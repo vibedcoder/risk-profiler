@@ -14,3 +14,11 @@ allowBuilds:
   "@gorules/zen-engine": true
   sharp: true
   unrs-resolver: true
+
+# zen-engine 2.x ships a WebAssembly fallback whose runtime (@napi-rs/wasm-runtime)
+# declares a narrower @emnapi peer range than zen-engine installs. Node 24 loads
+# zen-engine's native binary, so the fallback is unused; revisit when upstream aligns.
+peerDependencyRules:
+  allowedVersions:
+    "@napi-rs/wasm-runtime>@emnapi/core": "2.0.0-alpha.6"
+    "@napi-rs/wasm-runtime>@emnapi/runtime": "2.0.0-alpha.6"
