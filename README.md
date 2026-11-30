@@ -189,6 +189,21 @@ pnpm docs:build
 The workspace uses pnpm workspaces, TypeScript project references, tsdown,
 Vitest, ESLint, and a Next.js docs app.
 
+## Releasing
+
+Releases are automated with [Changesets](https://github.com/changesets/changesets)
+and the `Release` workflow:
+
+1. In any PR that changes a published package, run `pnpm changeset` and commit
+   the generated file. It records which packages change and how (patch, minor
+   or major), plus a line for the changelog.
+2. When that PR merges, the workflow opens or updates a **Version Packages**
+   PR that bumps versions, writes changelogs and syncs the MCP `server.json`.
+3. Merging the Version Packages PR publishes the new versions to npm with
+   trusted publishing (no npm token), creates GitHub releases, mirrors the
+   packages to GitHub Packages and, when `@zagvar/helm-mcp` changes,
+   publishes it to the MCP Registry.
+
 ## License
 
 MIT - see [LICENSE](./LICENSE).
