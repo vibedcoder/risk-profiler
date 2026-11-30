@@ -43,19 +43,19 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@clack/prompts": "^1.5.1",
+    "@clack/prompts": "^1.9.0",
     "@zagvar/helm-core": "^0.1.0",
     "@zagvar/helm-types": "^0.1.0",
     "citty": "^0.2.2",
-    "csv-stringify": "^6.8.0"
+    "csv-stringify": "^6.9.0"
   },
   "devDependencies": {
     "@helm/eslint-config": "workspace:*",
     "@helm/tsconfig": "workspace:*",
-    "@types/node": "^25.9.3",
-    "tsdown": "^0.22.2",
-    "tsx": "^4.22.4",
+    "@types/node": "^25.9.12",
+    "tsdown": "^0.22.14",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.12"
   }
 }

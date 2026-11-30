@@ -58,15 +58,15 @@
   "dependencies": {
     "@zagvar/helm-core": "^0.1.0",
     "@zagvar/helm-types": "^0.1.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@helm/eslint-config": "workspace:*",
     "@helm/tsconfig": "workspace:*",
-    "hono": "^4.12.25",
-    "tsdown": "^0.22.2",
+    "hono": "^4.13.23",
+    "tsdown": "^0.22.14",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.12"
   },
   "peerDependencies": {
     "hono": "^4.7.11"

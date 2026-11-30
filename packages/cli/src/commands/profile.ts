@@ -1,4 +1,5 @@
 import {
+  type CANCEL_SYMBOL,
   cancel,
   intro,
   isCancel,
@@ -91,7 +92,7 @@ export default defineCommand({
 
 async function askQuestion(
   question: DefinitionQuestion,
-): Promise<AnswerValue | symbol> {
+): Promise<AnswerValue | typeof CANCEL_SYMBOL> {
   if (question.type === 'select' || question.type === 'boolean') {
     const options =
       question.type === 'boolean'
@@ -104,11 +105,10 @@ async function askQuestion(
             label: option.label,
             ...(option.hint !== undefined && { hint: option.hint }),
           }));
-        const value = await select({
-          message: question.text,
+    return select<AnswerValue>({
+      message: question.text,
       options,
-        });
-    return value as AnswerValue | symbol;
+    });
   }
 
   const hint = [
