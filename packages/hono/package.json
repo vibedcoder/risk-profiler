@@ -1,6 +1,6 @@
 {
   "name": "@zagvar/helm-hono",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hono REST adapter for investment profiling and portfolio allocation",
   "license": "MIT",
   "repository": {
@@ -56,8 +56,8 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@zagvar/helm-core": "^0.1.0",
-    "@zagvar/helm-types": "^0.1.0",
+    "@zagvar/helm-core": "^0.1.1",
+    "@zagvar/helm-types": "^0.1.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

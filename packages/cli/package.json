@@ -1,6 +1,6 @@
 {
   "name": "@zagvar/helm-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI for investment profiling and portfolio allocation",
   "license": "MIT",
   "repository": {
@@ -44,8 +44,8 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "@zagvar/helm-core": "^0.1.0",
-    "@zagvar/helm-types": "^0.1.0",
+    "@zagvar/helm-core": "^0.1.1",
+    "@zagvar/helm-types": "^0.1.1",
     "citty": "^0.2.2",
     "csv-stringify": "^6.9.0"
   },

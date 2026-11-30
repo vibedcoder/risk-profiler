@@ -323,10 +323,10 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@zagvar/helm-core':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../core
       '@zagvar/helm-types':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../types
       citty:
         specifier: ^0.2.2
@@ -363,7 +363,7 @@ importers:
         specifier: ^2.1.12
         version: 2.1.12
       '@zagvar/helm-types':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../types
       csv-parse:
         specifier: ^7.0.3
@@ -394,10 +394,10 @@ importers:
   packages/hono:
     dependencies:
       '@zagvar/helm-core':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../core
       '@zagvar/helm-types':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../types
       zod:
         specifier: ^4.6.7
@@ -428,10 +428,10 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
       '@zagvar/helm-core':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../core
       '@zagvar/helm-types':
-        specifier: ^0.1.0
+        specifier: ^0.1.1
         version: link:../types
       zod:
         specifier: ^4.6.7
