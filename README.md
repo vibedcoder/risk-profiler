@@ -1,5 +1,7 @@
 # helm
 
+[![Helm MCP on mcprush](https://mcprush.com/badge/zagvar-helm-mcp/score.svg)](https://mcprush.com/to/zagvar-helm-mcp?ref=badge)
+
 Rules-based investment profiling and portfolio allocation for Node.js services,
 REST APIs, command-line workflows, and AI agents over MCP.
 
